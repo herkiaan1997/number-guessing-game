@@ -1,0 +1,66 @@
+name: Bug report
+description: Report a reproducible problem with the game.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a concise English title that describes the symptom.
+        Keep passwords, tokens, private scores, and unnecessary personal information out of the report.
+  - type: checkboxes
+    id: duplicate_check
+    attributes:
+      label: Search for duplicates
+      options:
+        - label: I searched open and closed Issues and found no matching report.
+          required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Summarize the problem and when it occurs.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start the game.
+        2. Choose a difficulty.
+        3. Enter the inputs that trigger the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_result
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual_result
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the operating system and version, terminal, and Bun version where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Paste useful error output with secrets and private information removed.
+      render: text
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: Use a Markdown checklist of specific, observable conditions that demonstrate the fix.
+      placeholder: |
+        - [ ] Repeating the steps above produces the expected result.
+    validations:
+      required: true

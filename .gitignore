@@ -1,0 +1,20 @@
+# Private leaderboard and its transient files
+/edetabel.json
+/edetabel.json.lock
+/edetabel.json.*.tmp
+
+# Local test copies and backups
+/.numbrid-*/
+/numbrid-tests-*/
+/numbrid-backup-*/
+/numbrid-varukoopia-*/
+/numbrid-edetabel-enne-*.json
+/mang.js.bak
+/edetabel.json.bak
+
+# Local dependencies, credentials, and project briefs
+/node_modules/
+/.env
+/.env.*
+/.secrets/
+/Codex_numbrid_*.txt
