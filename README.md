@@ -28,7 +28,7 @@ After each round, the game shows both top 10 leaderboards. Choose **Play again**
 
 ## Local scores
 
-Each difficulty keeps a separate personal best for each exact, case-sensitive player name. Only wins can set or improve a record. The leaderboards use `edetabel.json` beside `mang.js`, and Git ignores that file. A fresh copy starts with empty leaderboards and creates the file when it saves the first winning score. The project directory must be writable to save scores.
+Each difficulty keeps a separate personal best for each exact, case-sensitive player name. Before your first guess, the game shows your record for the selected difficulty or `Personal best: No record yet.` Only wins can set or improve a record. The leaderboards use `edetabel.json` beside `mang.js`, and Git ignores that file. A fresh copy starts with empty leaderboards and creates the file when it saves the first winning score. The project directory must be writable to save scores.
 
 The game uses color in compatible interactive terminals. Set `NO_COLOR` to use plain text.
 

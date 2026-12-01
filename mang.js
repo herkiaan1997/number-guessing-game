@@ -92,6 +92,7 @@ async function playGame() {
   let attemptsRemaining = attempts;
 
   console.log(`\nWelcome, ${playerName}! Guess a number between ${MIN_NUMBER} and ${maxNumber}.`);
+  await showPersonalBest(mode, playerName);
   console.log(`Attempts available: ${colorize(attempts, COLORS.success)}`);
   console.log(`Starting score: ${formatPoints(attempts, COLORS.success)}`);
 
@@ -204,6 +205,19 @@ function showHeading(title) {
 
 function showDivider() {
   console.log(`\n${colorize(DIVIDER, COLORS.muted)}`);
+}
+
+async function showPersonalBest(mode, playerName) {
+  const leaderboard = await readLeaderboard().catch(() => null);
+  if (leaderboard === null) {
+    console.log("Personal best: Unavailable.");
+    return;
+  }
+
+  const entries = leaderboard.filter((entry) => entry.mode === mode.id);
+  const record = collectBestScores(entries).get(playerName);
+  const best = record ? formatPoints(record.punktid, COLORS.accent) : "No record yet.";
+  console.log(`Personal best: ${best}`);
 }
 
 function showLeaderboards(leaderboard) {
